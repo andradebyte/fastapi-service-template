@@ -16,9 +16,9 @@ Modelo de serviço Python (FastAPI + Postgres) com login delegado a uma API de a
 main.py                 app FastAPI, erros, rotas e ciclo de vida
 configs/                Settings (.env), logger, fuso
 routes/                 admin.py (agrupa /admin), security.py (login, papéis, CSRF), users.py (exemplo)
-services/               regras: auth.py e users.py (exemplo: valida, usa o repositório e chama o provider)
+services/               regras: auth.py, users.py (exemplo: valida, usa o repositório e chama o provider) e llm.py (valida a pergunta e chama o provider do LLM)
 database/               connection.py, piccolo_app.py, models/, repositories/, migrations/
-providers/              integrações externas: auth_api.py (API de autenticação), mailer.py (e-mail, exemplo)
+providers/              integrações externas: auth_api.py (API de autenticação), mailer.py (e-mail, exemplo), llm.py (chamada ao modelo de linguagem)
 schemas/                modelos de entrada e saída (user.py)
 utils/                  funções pequenas e reutilizáveis, sem dependência de banco nem de rede (text.py)
 errors/                 exceções e o mapeamento para HTTP (404, 401, 403, 409, 503)

@@ -4,6 +4,7 @@ from fastapi.responses import JSONResponse
 from errors.auth_unavailable import AuthUnavailable
 from errors.conflict import Conflict
 from errors.forbidden import Forbidden
+from errors.llm_unavailable import LLMUnavailable
 from errors.not_found import NotFound
 from errors.unauthorized import Unauthorized
 
@@ -30,3 +31,7 @@ def register_error_handlers(app: FastAPI):
         return JSONResponse(
             status_code=503, content={"detail": "Não foi possível verificar o login"}
         )
+
+    @app.exception_handler(LLMUnavailable)
+    async def llm_unavailable(request: Request, error: LLMUnavailable):
+        return JSONResponse(status_code=503, content={"detail": "O modelo de linguagem não está disponível"})
