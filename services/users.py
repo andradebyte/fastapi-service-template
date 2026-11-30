@@ -4,6 +4,7 @@ from database.repositories.users import UserRepository
 from errors.conflict import Conflict
 from errors.not_found import NotFound
 from providers.mailer import MailerProvider
+from utils.text import clean_text, looks_like_email, normalize_email
 
 log = logging.getLogger("template.users")
 
@@ -25,11 +26,11 @@ class UserService:
         return user
 
     async def create(self, name, email):
-        name = (name or "").strip()
-        email = (email or "").strip().lower()
+        name = clean_text(name)
+        email = normalize_email(email)
         if not name:
             raise ValueError("O nome não pode ser vazio")
-        if "@" not in email or email.startswith("@") or email.endswith("@"):
+        if not looks_like_email(email):
             raise ValueError("E-mail inválido")
         if await self.users.get_by_email(email) is not None:
             raise Conflict("Já existe um usuário com este e-mail")
